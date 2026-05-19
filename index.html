@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rehearse — Practice the conversation before you have it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0a;
+    --bg-elev: #16140f;
+    --text: #f4ede0;
+    --text-dim: #a8a190;
+    --accent: #ff5722;
+    --accent-warm: #ffb547;
+    --line: #2a2620;
+    --grid: #1a1813;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Fraunces', serif;
+    font-feature-settings: 'ss01', 'ss02';
+    line-height: 1.4;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 80% 10%, rgba(255, 87, 34, 0.08), transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(255, 181, 71, 0.05), transparent 50%);
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* NAV */
+  nav {
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: relative;
+    animation: pulse 2.5s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+
+  .nav-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 120px;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease-out;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent-warm);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s ease-out 0.1s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent-warm);
+  }
+
+  h1 .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--accent);
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  .hero-sub {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--text-dim);
+    max-width: 620px;
+    margin-bottom: 48px;
+    font-weight: 400;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+
+  .hero-sub strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WAITLIST FORM */
+  .waitlist-form {
+    display: flex;
+    gap: 8px;
+    max-width: 520px;
+    margin-bottom: 16px;
+    animation: fadeUp 1.1s ease-out 0.3s both;
+  }
+
+  .waitlist-form input {
+    flex: 1;
+    padding: 18px 22px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+
+  .waitlist-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .waitlist-form input::placeholder {
+    color: var(--text-dim);
+  }
+
+  .btn {
+    padding: 18px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn:hover {
+    background: var(--accent-warm);
+    transform: translateX(-2px);
+  }
+
+  .btn-arrow {
+    transition: transform 0.2s;
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .form-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    animation: fadeUp 1.2s ease-out 0.4s both;
+  }
+
+  .form-meta .highlight {
+    color: var(--accent-warm);
+  }
+
+  /* TYPING DEMO */
+  .demo-card {
+    position: absolute;
+    right: 32px;
+    top: 100px;
+    width: 360px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    animation: fadeUp 1.4s ease-out 0.5s both;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .demo-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .demo-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-warm);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .demo-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #d4f04e;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #d4f04e;
+    animation: pulse 1.2s infinite;
+  }
+
+  .demo-timer {
+    color: var(--text-dim);
+    font-size: 11px;
+  }
+
+  .demo-msg {
+    margin-bottom: 12px;
+  }
+
+  .demo-msg .role {
+    color: var(--text-dim);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .demo-msg.user .role { color: var(--accent); }
+  .demo-msg .text { color: var(--text); }
+
+  .demo-waveform {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    height: 24px;
+    margin-top: 8px;
+  }
+
+  .demo-waveform span {
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: wave 1s infinite ease-in-out;
+  }
+
+  .demo-waveform span:nth-child(1) { height: 40%; animation-delay: 0s; }
+  .demo-waveform span:nth-child(2) { height: 80%; animation-delay: 0.1s; }
+  .demo-waveform span:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+  .demo-waveform span:nth-child(4) { height: 100%; animation-delay: 0.3s; }
+  .demo-waveform span:nth-child(5) { height: 50%; animation-delay: 0.4s; }
+  .demo-waveform span:nth-child(6) { height: 70%; animation-delay: 0.5s; }
+  .demo-waveform span:nth-child(7) { height: 30%; animation-delay: 0.6s; }
+  .demo-waveform span:nth-child(8) { height: 90%; animation-delay: 0.7s; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  @media (max-width: 1100px) {
+    .demo-card { display: none; }
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--line) 20%, var(--line) 80%, transparent);
+    margin: 0 32px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 120px 0;
+  }
+
+  .section-head {
+    margin-bottom: 80px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 760px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--accent-warm);
+    font-weight: 300;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .step {
+    padding: 48px 40px;
+    background: var(--bg);
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .step:hover {
+    background: var(--bg-elev);
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .step-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .step-title em {
+    font-style: italic;
+    color: var(--accent-warm);
+    font-weight: 400;
+  }
+
+  .step-desc {
+    color: var(--text-dim);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+
+  @media (max-width: 880px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  /* WHY NOT CHATGPT */
+  .versus {
+    padding: 120px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .versus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .versus-text h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+
+  .versus-text h3 em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+
+  .versus-text p {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  .versus-text p:last-child { margin-bottom: 0; }
+  .versus-text p strong { color: var(--text); font-weight: 500; }
+
+  .compare-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare-row:last-child { border-bottom: none; }
+
+  .compare-cell {
+    padding: 22px 24px;
+    font-size: 15px;
+  }
+
+  .compare-cell.head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .compare-cell.them { color: var(--text-dim); }
+  .compare-cell.us { color: var(--text); border-left: 1px solid var(--line); }
+  .compare-cell.us strong { color: var(--accent-warm); font-weight: 500; }
+
+  @media (max-width: 880px) {
+    .versus-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* PRICING */
+  .pricing {
+    padding: 120px 0;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  .pricing-tag {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin: 40px 0 20px;
+    color: var(--text);
+  }
+
+  .pricing-tag .currency {
+    font-size: 0.5em;
+    vertical-align: top;
+    color: var(--accent-warm);
+    margin-right: 4px;
+  }
+
+  .pricing-tag .period {
+    font-size: 0.25em;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-left: 8px;
+  }
+
+  .pricing-desc {
+    font-size: 20px;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto 12px;
+    line-height: 1.5;
+  }
+
+  .pricing-math {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--accent-warm);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* CTA FINAL */
+  .cta {
+    padding: 120px 0 80px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .cta h2 {
+    margin: 24px auto 32px;
+    max-width: 720px;
+  }
+
+  .cta-form {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* QUESTION SECTION */
+  .question {
+    padding: 80px 0 120px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-elev);
+  }
+
+  .question-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .question h3 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 24px 0;
+  }
+
+  .question h3 em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+
+  .question p {
+    color: var(--text-dim);
+    font-size: 17px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    border-radius: 4px;
+    resize: vertical;
+    min-height: 100px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  textarea::placeholder { color: var(--text-dim); }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    max-width: 380px;
+  }
+
+  .footer-brand p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .footer-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    nav { padding: 20px; }
+    .waitlist-form { flex-direction: column; }
+    .demo-card { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <span class="logo-mark"></span>
+    Rehearse
+  </div>
+  <div class="nav-meta">Pre-launch · Summer 2026</div>
+</nav>
+
+<section class="hero container">
+  <div style="position: relative;">
+    <span class="badge">Voice AI · Real-time roleplay</span>
+    <h1>
+      Rehearse the salary<br>
+      conversation <em>ten times</em><br>
+      before you have it <span class="strike">once</span>.
+    </h1>
+    <p class="hero-sub">
+      An AI hiring manager that <strong>pushes back, lowballs, and says
+      "we don't negotiate"</strong> — so the real one doesn't catch you
+      off guard.
+    </p>
+    <form class="waitlist-form" action="https://tally.so/r/A74MYN" method="POST" target="_blank">
+      <input type="email" name="email" placeholder="you@university.edu" required>
+      <button class="btn" type="submit">
+        Join waitlist
+        <span class="btn-arrow">→</span>
+      </button>
+    </form>
+    <div class="form-meta">
+      <span class="highlight">FIRST 100 SIGNUPS</span> · 50% OFF FOREVER
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-card-head">
+        <div class="demo-status">Recording</div>
+        <div class="demo-timer">03:47</div>
+      </div>
+      <div class="demo-msg">
+        <div class="role">— AI Hiring Manager</div>
+        <div class="text">"I appreciate the number, but honestly that's above our band for new grads."</div>
+      </div>
+      <div class="demo-msg user">
+        <div class="role">— You</div>
+        <div class="text">"I understand. I'd love to learn what's flexible — equity, signing bonus, start date?"</div>
+        <div class="demo-waveform">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">How it works</div>
+      <h2>Three steps. <em>Five minutes.</em> A different answer when it counts.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01 / SCENARIO</span>
+        <div class="step-title">Pick the <em>conversation</em></div>
+        <p class="step-desc">
+          New grad SWE offer. Counter-offer at a startup. Asking for a
+          raise after eighteen months. We're shipping the conversations
+          you'll actually have.
+        </p>
+      </div>
+      <div class="step">
+        <span class="step-num">02 / PRACTICE</span>
+        <div class="step-title">Talk to the <em>AI</em></div>
+        <p class="step-desc">
+          They'll push back. Lowball. Throw "that's above our band" or
+          "we don't really negotiate." Voice in, voice out. Five to ten
+          minutes.
+        </p>
+      </div>
+      <div class="step">
+        <span class="step-num">03 / FEEDBACK</span>
+        <div class="step-title">Get the <em>rewrite</em></div>
+        <p class="step-desc">
+          What you said. What they heard. The exact words that would
+          have landed you eight thousand dollars more. Replay anytime.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="versus">
+  <div class="container">
+    <div class="versus-grid">
+      <div class="versus-text">
+        <div class="section-label">The difference</div>
+        <h3>ChatGPT writes a script. <em>It can't replicate the moment.</em></h3>
+        <p>
+          The real challenge isn't knowing what to say. It's saying it
+          when your interviewer pauses, sighs, and asks <strong>"is
+          that really your number?"</strong> — and your voice cracks.
+        </p>
+        <p>
+          Rehearse is voice-to-voice. Real-time. Recorded for replay.
+          Designed to make the actual conversation feel like the
+          <strong>11th time</strong>, not the 1st.
+        </p>
+      </div>
+      <div class="compare-card">
+        <div class="compare-row">
+          <div class="compare-cell head them">ChatGPT</div>
+          <div class="compare-cell head us">Rehearse</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell them">Text suggestions</div>
+          <div class="compare-cell us"><strong>Voice-to-voice</strong></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell them">Generic responses</div>
+          <div class="compare-cell us"><strong>Pushes back. Lowballs.</strong></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell them">No memory</div>
+          <div class="compare-cell us"><strong>Saved sessions + replay</strong></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell them">No feedback</div>
+          <div class="compare-cell us"><strong>Score + the better rewrite</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <div class="section-label" style="justify-content: center;">Simple pricing</div>
+    <div class="pricing-tag"><span class="currency">$</span>19<span class="period">/mo</span></div>
+    <p class="pricing-desc">Ten practice sessions. Cancel anytime. No annual lock-in.</p>
+    <p class="pricing-math">If a $19 tool helps you negotiate $5,000 more — and it will — the math isn't close.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="section-label" style="justify-content: center;">Early access</div>
+    <h2 style="text-align: center;">Be the first to <em>practice</em>.</h2>
+    <form class="cta-form waitlist-form" action="https://tally.so/r/A74MYN" method="POST" target="_blank">
+      <input type="email" name="email" placeholder="you@university.edu" required>
+      <button class="btn" type="submit">
+        Reserve my spot
+        <span class="btn-arrow">→</span>
+      </button>
+    </form>
+    <div class="form-meta" style="margin-top: 16px;">
+      <span class="highlight">FIRST 100</span> · 50% OFF FOREVER
+    </div>
+  </div>
+</section>
+
+<section class="question">
+  <div class="question-inner">
+    <div class="section-label" style="justify-content: center;">One last thing</div>
+    <h3>What's the hardest conversation you're <em>currently avoiding</em>?</h3>
+    <p>Salary? Quitting? Telling someone something hard? I'd love to know — your answer shapes what we build first.</p>
+    <form action="https://tally.so/r/Y5J7B0" method="POST" target="_blank">
+      <textarea name="answer" placeholder="The conversation I keep avoiding is..." required></textarea>
+      <button class="btn" type="submit" style="width: 100%;">
+        Send anonymously
+        <span class="btn-arrow">→</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      Rehearse
+    </div>
+    <p>Made by Junseong. CS student, building in public. Reach me at hi@rehearse.ai.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">Twitter</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Email</a>
+  </div>
+</footer>
+
+</body>
+</html>
